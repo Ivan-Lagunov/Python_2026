@@ -1,0 +1,10 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/service/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/app.db
+    restart: unless-stopped
